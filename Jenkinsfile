@@ -13,7 +13,7 @@
 pipeline {
 	agent {
 		docker { 
-			image 'maven:3.9' 
+			image 'maven:4.0.0-rc-5-amazoncorretto-25-al2023' 
 		}
 	}
 	stages {
