@@ -23,8 +23,10 @@ pipeline {
 	// 	PATH = "$dockerHome/bin:$mavenHome/bin:$PATH"
 	// }
 
-	tool name: 'myMaven', type: 'maven'
-	tool name: 'myDocker', type: 'dockerTool'
+	tools {
+		maven 'myMaven'
+		dockerTool 'myDocker'
+	}
 
 	stages {
 		stage('Build') {
