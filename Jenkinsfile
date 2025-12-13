@@ -17,11 +17,16 @@ pipeline {
 	// 		image 'maven:4.0.0-rc-5-amazoncorretto-25-al2023' 
 	// 	}
 	// }
-	environment {
-		dockerHome = tool 'myDocker'
-		mavenHome = tool 'myMaven'
-		PATH = "$dockerHome/bin:$mavenHome/bin:$PATH"
-	}
+	// environment {
+	// 	dockerHome = tool 'myDocker'
+	// 	mavenHome = tool 'myMaven'
+	// 	PATH = "$dockerHome/bin:$mavenHome/bin:$PATH"
+	// }
+
+	tools {
+        maven 'myMaven'
+		docker 'myDocker' 
+    }
 
 	stages {
 		stage('Build') {
